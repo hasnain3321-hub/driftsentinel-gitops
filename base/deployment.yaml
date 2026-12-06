@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: driftsentinel
-          image: driftsentinel:0.1
+          image: driftsentinel:0.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
