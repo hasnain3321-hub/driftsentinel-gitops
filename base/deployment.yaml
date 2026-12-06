@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: driftsentinel
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: driftsentinel
+  template:
+    metadata:
+      labels:
+        app: driftsentinel
+    spec:
+      containers:
+        - name: driftsentinel
+          image: driftsentinel:0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
