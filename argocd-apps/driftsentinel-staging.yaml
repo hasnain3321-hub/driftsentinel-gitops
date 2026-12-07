@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: driftsentinel-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/hasnain3321-hub/driftsentinel-gitops.git
+    targetRevision: main
+    path: charts/driftsentinel
+    helm:
+      valueFiles:
+        - ../../environments/values-staging.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: driftsentinel-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
