@@ -1,2 +1,6 @@
 environment: development
 replicaCount: 1
+
+resources:
+  limits:
+    cpu: 350m
