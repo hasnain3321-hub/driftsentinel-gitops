@@ -1,0 +1,20 @@
+replicaCount: 1
+
+environment: development
+
+image:
+  repository: driftsentinel
+  tag: "0.2"
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
