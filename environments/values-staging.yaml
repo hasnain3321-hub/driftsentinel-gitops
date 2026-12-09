@@ -1,5 +1,2 @@
 environment: staging
 replicaCount: 1
-
-image:
-  tag: "git-e3d987b06137"
